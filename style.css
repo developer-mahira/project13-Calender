@@ -1,0 +1,151 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Light Gradient Background */
+body{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+}
+
+/* Glass Wrapper */
+.wrapper{
+  width: 460px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow:
+    0 8px 32px rgba(31, 38, 135, 0.15);
+  padding: 20px 10px;
+  transition: 0.4s ease;
+}
+
+.wrapper:hover{
+  transform: translateY(-5px);
+  box-shadow:
+    0 15px 40px rgba(31, 38, 135, 0.2);
+}
+
+/* Header */
+.wrapper header{
+  display: flex;
+  align-items: center;
+  padding: 20px 25px 10px;
+  justify-content: space-between;
+}
+
+header .current-date{
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+/* Icons */
+header .icons{
+  display: flex;
+}
+
+header .icons span{
+  height: 40px;
+  width: 40px;
+  margin: 0 4px;
+  cursor: pointer;
+  color: #555;
+  text-align: center;
+  line-height: 40px;
+  font-size: 1.6rem;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+header .icons span:hover{
+  background: rgba(155, 89, 182, 0.1);
+  color: #9B59B6;
+  box-shadow: 0 0 10px rgba(155, 89, 182, 0.3);
+  transform: scale(1.1);
+}
+
+/* Calendar Body */
+.calendar{
+  padding: 20px;
+}
+
+.calendar ul{
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  text-align: center;
+}
+
+/* Week Names */
+.calendar .weeks li{
+  font-weight: 600;
+  color: #666;
+  width: calc(100% / 7);
+  margin-bottom: 10px;
+}
+
+/* Days */
+.calendar .days li{
+  position: relative;
+  width: calc(100% / 7);
+  margin-top: 25px;
+  cursor: pointer;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+/* Inactive Days */
+.days li.inactive{
+  color: #bbb;
+}
+
+/* Hover Effect */
+.days li:not(.active):hover{
+  transform: translateY(-4px);
+  color: #9B59B6;
+}
+
+/* Circle Background */
+.days li::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  transition: 0.3s ease;
+}
+
+/* Hover Circle */
+.days li:not(.active):hover::before{
+  background: rgba(155, 89, 182, 0.08);
+}
+
+/* Active Date */
+.days li.active{
+  color: #fff;
+  font-weight: 600;
+}
+
+.days li.active::before{
+  background: linear-gradient(135deg, #9B59B6, #6C5CE7);
+  box-shadow:
+    0 4px 15px rgba(155, 89, 182, 0.4);
+}
